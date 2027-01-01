@@ -12,7 +12,7 @@ a phone over adb.
 | Host notifications | `tests/host/notify/run.sh` | dn-notifyd: notifications (actions, hints, expiry, dismiss) and an MPRIS player relayed over the bridge socket; private bus in the PC guest (needs glib-devel, json-glib-devel, python3-gobject there) |
 | Host guest chroot | `tests/host/guest/chroot.sh <rootfs> <rundir> <cmd>` | runs guest scripts (`setup.sh`) in a Void rootfs on the PC |
 | proot storage extension | `tests/droidnative/run.sh <build dir>` in the proot fork | exec from noexec mounts, FAT-like volumes, FUSE emulation, disk images (PC, guest is the PC itself) |
-| proot fork, other | `binfmt.sh`, `tracer.sh`, `net.sh`, `seccomp.sh` in the fork's `tests/droidnative/` (same argument) | binfmt_misc emulation, hidden TracerPid, generated `/proc/net/tcp`, SIGSYS of the program's own seccomp filter |
+| proot fork, other | `binfmt.sh`, `tracer.sh`, `net.sh`, `seccomp.sh`, `clone3.sh` in the fork's `tests/droidnative/` (same argument) | binfmt_misc emulation, hidden TracerPid, generated `/proc/net/tcp`, SIGSYS of the program's own seccomp filter, clone3 refused with ENOSYS (threads via clone) |
 | Device suite | `tests/device/run.sh` | everything on real hardware, see below |
 
 ## Building
